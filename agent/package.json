@@ -1,0 +1,12 @@
+{
+  "name": "transfer-wire-news-prep-agent",
+  "version": "1.0.0",
+  "description": "Transfer Wire news-prep agent with Sentry Agent Tracing",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@sentry/node": "^11.28.0"
+  }
+}
