@@ -1,3 +1,8 @@
+---
+name: transfer-wire-news-prep
+description: Daily Transfer Wire news prep — fetch today's football headlines, pick the biggest story, and draft a Short-ready brief. Use when asked to prep today's Transfer Wire news or on the daily 9am schedule.
+---
+
 # Transfer Wire News Prep
 
 A daily skill for The Transfer Wire (football news YouTube channel).
@@ -14,14 +19,20 @@ news prep", or on the daily 9am schedule. One run = one day's brief.
 
 ### 1. Fetch today's headlines
 
-Use `web_search` (several queries, in parallel where possible) and
-`web_fetch` on the big sources:
+Fetch the RSS feeds below with `exec` + `curl` (the reliable method in
+this environment), and supplement with `web_search` for anything breaking
+that the feeds have not picked up yet:
+
+```bash
+curl -s -m 15 -A "TransferWireNewsPrep/1.0" https://feeds.bbci.co.uk/sport/football/rss.xml
+curl -s -m 15 -A "TransferWireNewsPrep/1.0" https://www.skysports.com/rss/12040
+curl -s -m 15 -A "TransferWireNewsPrep/1.0" https://www.espn.com/espn/rss/soccer/news
+curl -s -m 15 -A "TransferWireNewsPrep/1.0" https://www.theguardian.com/football/rss
+```
 
 - `web_search`: "football news today", "Premier League news today",
-  "football transfers today", "football injuries today"
-- `web_fetch`: BBC Sport football, Sky Sports football, ESPN soccer
-  (use the URLs the searches surface; prefer the front pages / latest-news
-  pages, not a single article)
+  "football transfers today" (supplement only — if a search fails, the
+  RSS feeds are enough; do not stop the run over a failed search).
 
 Collect: headline, source, URL, and a one-line summary for each story.
 Aim for 8–15 distinct stories. Skip pure clickbait and anything you cannot
@@ -104,7 +115,7 @@ the brief is written to be read aloud fast.
 - Never pick a story already covered today (see step 2).
 - Never present an unconfirmed transfer fee or report as settled.
 - Every claim in the brief must trace to a fetched source (keep the URLs).
-- If the fetches fail or return nothing usable, say so plainly and stop —
+- If the RSS fetches AND the searches all fail, say so plainly and stop —
   do not invent headlines.
 - The brief file is the deliverable: it must be complete even if the chat
   reply is short.
